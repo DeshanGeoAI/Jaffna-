@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jaffna Travel Guide — Places to Visit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-pale: #F5EDD3;
+    --dark: #1A1208;
+    --dark-mid: #2E2310;
+    --warm: #3D2E14;
+    --text: #4A3B22;
+    --muted: #7A6A50;
+    --bg: #FAF6EE;
+    --bg2: #F2EAD8;
+    --white: #FFFDF8;
+    --border: rgba(201,168,76,0.25);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--dark);
+    position: relative;
+    overflow: hidden;
+    padding: 80px 40px 70px;
+    text-align: center;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 0%, rgba(201,168,76,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 30% at 20% 100%, rgba(201,168,76,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(201,168,76,0.06) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(201,168,76,0.06) 40px);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid rgba(201,168,76,0.5);
+    color: var(--gold-light);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 40px;
+    margin-bottom: 28px;
+    position: relative;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 7vw, 80px);
+    font-weight: 400;
+    color: var(--white);
+    line-height: 1.1;
+    position: relative;
+    margin-bottom: 10px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    color: rgba(255,253,248,0.55);
+    font-weight: 300;
+    margin-top: 16px;
+    position: relative;
+    letter-spacing: 0.02em;
+  }
+
+  .hero-divider {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 28px auto 0;
+    position: relative;
+  }
+
+  /* FILTERS */
+  .filter-bar {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .filter-bar::-webkit-scrollbar { display: none; }
+
+  .filter-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 16px 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+  }
+  .filter-btn:hover { color: var(--text); }
+  .filter-btn.active {
+    color: var(--dark);
+    border-bottom-color: var(--gold);
+    font-weight: 500;
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--dark-mid);
+    padding: 20px 40px;
+    display: flex;
+    gap: 40px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .stats-bar::-webkit-scrollbar { display: none; }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    white-space: nowrap;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--gold-light);
+  }
+  .stat-label {
+    font-size: 11px;
+    color: rgba(255,253,248,0.4);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* MAIN CONTENT */
+  .main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 48px 40px 80px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 20px;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    animation: fadeUp 0.4s ease both;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(26,18,8,0.12);
+    border-color: rgba(201,168,76,0.5);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-accent {
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  }
+  .card-accent.temple { background: linear-gradient(90deg, #8B5CF6, #C4B5FD); }
+  .card-accent.historic { background: linear-gradient(90deg, #DC6B2F, #F5A469); }
+  .card-accent.beach { background: linear-gradient(90deg, #0891B2, #67E8F9); }
+  .card-accent.food { background: linear-gradient(90deg, #D97706, #FCD34D); }
+  .card-accent.culture { background: linear-gradient(90deg, #1D4ED8, #93C5FD); }
+
+  .card-body { padding: 20px 22px 18px; }
+
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .card-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .card-icon.temple { background: #F3F0FF; }
+  .card-icon.historic { background: #FFF0E8; }
+  .card-icon.beach { background: #E0F7FF; }
+  .card-icon.food { background: #FFFBEB; }
+  .card-icon.culture { background: #EFF6FF; }
+
+  .card-title-block { flex: 1; }
+
+  .card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 400;
+    color: var(--dark);
+    line-height: 1.3;
+    margin-bottom: 2px;
+  }
+
+  .card-location {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+  }
+
+  .card-desc {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 16px;
+    font-weight: 300;
+  }
+
+  .card-footer {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .tag {
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 2px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  .tag-hours { background: #EDFDF3; color: #166534; border: 1px solid #BBF7D0; }
+  .tag-dist { background: var(--bg2); color: var(--muted); border: 1px solid var(--border); }
+  .tag-tip { background: #FFFBEB; color: #92400E; border: 1px solid #FDE68A; }
+  .tag-boat { background: #E0F7FF; color: #0C4A6E; border: 1px solid #BAE6FD; }
+
+  .map-btn {
+    margin-left: auto;
+    font-size: 12px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--gold);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 4px 12px;
+    border-radius: 2px;
+    transition: all 0.15s;
+    letter-spacing: 0.04em;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .map-btn:hover {
+    background: var(--gold-pale);
+    border-color: var(--gold);
+    color: var(--warm);
+  }
+
+  /* TIPS SECTION */
+  .tips-section {
+    margin-top: 56px;
+    background: var(--dark);
+    border-radius: 2px;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .tips-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 50% 80% at 100% 50%, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .tips-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--white);
+    margin-bottom: 24px;
+    font-style: italic;
+    font-weight: 400;
+  }
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .tip-item {
+    padding: 16px 18px;
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 2px;
+  }
+  .tip-heading {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--gold-light);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .tip-text {
+    font-size: 13px;
+    color: rgba(255,253,248,0.55);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark-mid);
+    text-align: center;
+    padding: 28px 40px;
+    font-size: 12px;
+    color: rgba(255,253,248,0.3);
+    letter-spacing: 0.06em;
+  }
+
+  /* HIDDEN */
+  .card.hidden { display: none !important; }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .hero { padding: 60px 24px 50px; }
+    .filter-bar { padding: 0 16px; }
+    .stats-bar { padding: 16px 24px; gap: 28px; }
+    .main { padding: 32px 20px 60px; }
+    .grid { grid-template-columns: 1fr; }
+    .tips-section { padding: 28px 20px; }
+    .tips-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-badge">Northern Sri Lanka</div>
+  <h1>Discover <em>Jaffna</em></h1>
+  <p class="hero-sub">11 essential places — temples, beaches, history &amp; culture</p>
+  <div class="hero-divider"></div>
+</section>
+
+<div class="stats-bar">
+  <div class="stat"><span class="stat-num">11</span><span class="stat-label">Places</span></div>
+  <div class="stat"><span class="stat-num">4</span><span class="stat-label">Temples</span></div>
+  <div class="stat"><span class="stat-num">3</span><span class="stat-label">Historic Sites</span></div>
+  <div class="stat"><span class="stat-num">2</span><span class="stat-label">Beaches</span></div>
+  <div class="stat"><span class="stat-num">2</span><span class="stat-label">Island Trips</span></div>
+</div>
+
+<nav class="filter-bar">
+  <button class="filter-btn active" onclick="filter('all',this)">All Places</button>
+  <button class="filter-btn" onclick="filter('temple',this)">Temples</button>
+  <button class="filter-btn" onclick="filter('historic',this)">Historic</button>
+  <button class="filter-btn" onclick="filter('beach',this)">Beaches &amp; Nature</button>
+  <button class="filter-btn" onclick="filter('food',this)">Food</button>
+  <button class="filter-btn" onclick="filter('culture',this)">Culture</button>
+</nav>
+
+<main class="main">
+  <div class="section-title" id="section-label">All Attractions</div>
+
+  <div class="grid" id="grid">
+
+    <div class="card" data-cat="temple" style="animation-delay:0.05s">
+      <div class="card-accent temple"></div>
+      <div class="card-body">
+        <div class="card-header">
+          <div class="card-icon temple">🛕</div>
+          <div class="card-title-block">
+            <div class="card-name">Nallur Kandaswamy Kovil</div>
+            <div class="card-location">Nallur, Jaffna town</div>
+          </div>
+        </div>
+        <p class="card-desc">The spiritual heart of Jaffna — a magnificent Dravidian temple dedicated to Lord Murugan with a golden gopuram visible for miles. Men must remove shirts to enter. No cameras inside the inner sanctum.</p>
+        <div class="card-footer">
+          <span class="tag tag-hours">4:15 AM – 6:15 PM</span>
+          <span class="tag tag-tip">Free entry</span>
+          <a class="map-btn" href="https://maps.google.com/?cid=8725085747263639830" target="_blank">↗ Map</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-cat="culture" style="animation-delay:0.1s">
+      <div class="card-accent culture"></div>
+      <div class="card-body">
+        <div class="card-header">
+          <div class="card-icon culture">📚</div>
+          <div class="card-title-block">
+            <div class="card-name">Jaffna Public Library</div>
+            <div class="card-location">Clock Tower Road, Jaffna</div>
+          </div>
+        </div>
+        <p class="card-desc">One of Asia's finest libraries and a proud symbol of Tamil heritage. Rebuilt after being destroyed in 1981, it stands today with stunning white colonial architecture and a peaceful garden.</p>
+        <div class="card-footer">
+          <span class="tag tag-hours">Tue–Sun, 8:30 AM – 6 PM</span>
+          <span class="tag tag-tip">Closed Mondays</span>
+          <a class="map-btn" href="https://maps.google.com/?cid=5971132047731162572" target="_blank">↗ Map</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-cat="historic" style="animation-delay:0.15s">
+      <div class="card-accent historic"></div>
+      <div class="card-body">
+        <div class="card-header">
+          <div class="card-icon historic">🏛</div>
+          <div class="card-title-block">
+            <div class="card-name">Mantri Manai</div>
+            <div class="card-location">Near Nallur, Jaffna</div>
+          </div>
+        </div>
+        <p class="card-desc">The ancient residence of King Sangiliyan's chief minister — a rare surviving relic of Jaffna's royal past. The stone architecture offers a quiet, atmospheric glimpse into 16th-century Tamil history.</p>
+        <div class="card-footer">
+          <span class="tag tag-dist">Near Nallur Kovil</span>
+          <a class="map-btn" href="https://maps.google.com/?cid=16102787576340116079" target="_blank">↗ Map</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-cat="food" style="animation-delay:0.2s">
+      <div class="card-accent food"></div>
+      <div class="card-body">
+        <div class="card-header">
+          <div class="card-icon food">🍦</div>
+          <div class="card-title-block">
+            <div class="card-name">Rio Ice Cream</div>
+            <div class="card-location">AB20, Near Nallur Kovil</div>
+          </div>
+        </div>
+        <p class="card-desc">A Jaffna institution since decades. Famous for the Rio Special, 5-flavour Jumbo, and handmade coconut fudge. Pay at the counter first, then collect. Always crowded — a good sign!</p>
+        <div class="card-footer">
+          <span class="tag tag-hours">Daily 9 AM – 10 PM</span>
+          <span class="tag tag-tip">Budget-friendly</span>
+          <a class="map-btn" href="https://maps.google.com/?cid=14106688823294126549" target="_blank">↗ Map</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-cat="historic" style="animation-delay:0.25s">
+      <div class="card-accent historic"></div>
+      <div class="card-body">
+        <div class="card-header">
+          <div class="card-icon historic">🏰</div>
+          <div class="card-title-block">
+            <div class="card-name">Jaffna Fort</div>
+            <div class="card-location">Lagoon waterfront, Jaffna</div>
+          </div>
+        </div>
+        <p class="card-desc">A vast 17th-century Dutch colonial fortification overlooking the Jaffna lagoon. Walk the broad ramparts, visit the old church inside, and enjoy sweeping views of the water at sunset.</p>
+        <div class="card-footer">
+          <span class="tag tag-dist">Jaffna town centre</span>
+          <a class="map-btn" href="https://maps.google.com/?cid=5769874437375921123" target="_blank">↗ Map</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-cat="beach" style="animation-delay:0.3s">
+      <div class="card-accent beach"></div>
+      <div class="card-body">
+        <div class="card-header">
+          <div class="card-icon beach">🌊</div>
+          <div class="card-title-block">
+            <div class="card-name">Keerimalai Sacred Spring</div>
+            <div class="card-location">Kankesanthurai, ~15 km north</div>
+          </div>
+        </div>
+        <p class="card-desc">A geological wonder — a freshwater spring that flows just metres from the saltwater sea. Considered sacred by Hindus and perfect for sunset watching. Separate pools for men and women.</p>
+        <div class="card-footer">
+          <span class="tag tag-hours">8 AM – 7 PM daily</span>
+          <span class="tag tag-tip">Best at sunset</span>
+          <a class="map-btn" href="https://maps.google.com/?cid=13788852716297512244" target="_blank">↗ Map</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-cat="temple" style="animation-delay:0.35s">
+      <div class="card-accent temple"></div>
+      <div class="card-body">
+        <div class="card-header">
+          <div class="card-icon temple">☸️</div>
+          <div class="card-title-block">
+            <div class="card-name">Nagadeepa Temple</div>
+            <div class="card-location">Nainativu Island — boat required</div>
+          </div>
+        </div>
+        <p class="card-desc">One of Sri Lanka's most revered Buddhist shrines, marking Lord Buddha's second recorded visit to the island. A peaceful 20-minute boat ride from Kurikadduwan Jetty makes the journey itself memorable.</p>
+        <div class="card-footer">
+          <span class="tag tag-hours">9 AM – 4:30 PM</span>
+          <span class="tag tag-boat">Boat Rs. 80–100</span>
+          <a class="map-btn" href="https://maps.google.com/?cid=10540681799070112099" target="_blank">↗ Map</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-cat="temple" style="animation-delay:0.4s">
+      <div class="card-accent temple"></div>
+      <div class="card-body">
+        <div class="card-header">
+          <div class="card-icon temple">🛕</div>
+          <div class="card-title-block">
+            <div class="card-name">Nainativu Nagapooshani Amman Kovil</div>
+            <div class="card-location">Nainativu Island — same trip</div>
+          </div>
+        </div>
+        <p class="card-desc">A breathtakingly ornate Hindu temple dedicated to Goddess Nagapooshani on the same island as Nagadeepa. Free vegetarian meals are offered to all visitors around 1 PM daily. Men enter without shirts.</p>
+        <div class="card-footer">
+          <span class="tag tag-hours">6 AM – 6 PM</span>
+          <span class="tag tag-tip">Free lunch ~1 PM</span>
+          <span class="tag tag-boat">Boat required</span>
+          <a class="map-btn" href="https://maps.google.com/?cid=7374345576813771355" target="_blank">↗ Map</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-cat="beach" style="animation-delay:0.45s">
+      <div class="card-accent beach"></div>
+      <div class="card-body">
+        <div class="card-header">
+          <div class="card-icon beach">🏖</div>
+          <div class="card-title-block">
+            <div class="card-name">Casuarina Beach</div>
+            <div class="card-location">Karainagar, ~25 km from Jaffna</div>
+          </div>
+        </div>
+        <p class="card-desc">Jaffna's most popular beach — shallow, crystal-clear water safe for all ages, shaded by casuarina trees. The sea is calm year-round, making it ideal for families. Vehicle entry fee applies.</p>
+        <div class="card-footer">
+          <span class="tag tag-dist">~25 km away</span>
+          <span class="tag tag-tip">Family-friendly</span>
+          <a class="map-btn" href="https://maps.google.com/?cid=6016469970571072990" target="_blank">↗ Map</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-cat="historic" style="animation-delay:0.5s">
+      <div class="card-accent historic"></div>
+      <div class="card-body">
+        <div class="card-header">
+          <div class="card-icon historic">🧭</div>
+          <div class="card-title-block">
+            <div class="card-name">Point Pedro</div>
+            <div class="card-location">Northernmost tip of Sri Lanka</div>
+          </div>
+        </div>
+        <p class="card-desc">Stand at the very top of Sri Lanka — the island's northernmost point. A lighthouse, a fishing village, and the open sea stretching toward India. A must for geography lovers and the curious alike.</p>
+        <div class="card-footer">
+          <span class="tag tag-dist">~40 km from Jaffna</span>
+          <a class="map-btn" href="https://maps.google.com/?cid=10362310834299793786" target="_blank">↗ Map</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-cat="temple" style="animation-delay:0.55s">
+      <div class="card-accent temple"></div>
+      <div class="card-body">
+        <div class="card-header">
+          <div class="card-icon temple">☸️</div>
+          <div class="card-title-block">
+            <div class="card-name">Dambakola Patuna Viharaya</div>
+            <div class="card-location">Northwest coast, near Casuarina</div>
+          </div>
+        </div>
+        <p class="card-desc">The sacred coastal landing site where Sanghamitta Thero arrived from India in the 3rd century BCE, bringing the Bo tree sapling to Sri Lanka. A serene coral beach sits directly behind the temple.</p>
+        <div class="card-footer">
+          <span class="tag tag-hours">9 AM – 6 PM</span>
+          <span class="tag tag-dist">Near Casuarina Beach</span>
+          <a class="map-btn" href="https://maps.google.com/?cid=2120704512531891564" target="_blank">↗ Map</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- TIPS -->
+  <div class="tips-section">
+    <div class="tips-title">Planning tips</div>
+    <div class="tips-grid">
+      <div class="tip-item">
+        <div class="tip-heading">Island day trip</div>
+        <div class="tip-text">Nagadeepa and Nainativu Kovil are both on the same island. Combine them into one day. Take Route 776 bus from Jaffna to Kurikadduwan Jetty. Last boat back by 5 PM.</div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-heading">Northwest coast day</div>
+        <div class="tip-text">Casuarina Beach and Dambakola Patuna Viharaya are near each other. Add Keerimalai Spring for a full coastal day — time it to arrive at Keerimalai by sunset.</div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-heading">Jaffna town cluster</div>
+        <div class="tip-text">Nallur Kovil, Mantri Manai, Rio Ice Cream, and the Public Library are all within a short drive of each other. Ideal for a single morning or afternoon.</div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-heading">Temple dress code</div>
+        <div class="tip-text">At Hindu temples, men must remove shirts. Both men and women must cover knees. No footwear or cameras inside. Sarongs available outside Nallur Kovil for purchase.</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  Jaffna Travel Guide &nbsp;·&nbsp; Northern Sri Lanka &nbsp;·&nbsp; 11 Places to Visit
+</footer>
+
+<script>
+  const labels = {
+    all: 'All Attractions',
+    temple: 'Temples',
+    historic: 'Historic Sites',
+    beach: 'Beaches & Nature',
+    food: 'Food & Drink',
+    culture: 'Culture'
+  };
+
+  function filter(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const cards = document.querySelectorAll('.card');
+    let delay = 0;
+    cards.forEach(card => {
+      const show = cat === 'all' || card.dataset.cat === cat;
+      card.classList.toggle('hidden', !show);
+      if (show) {
+        card.style.animationDelay = (delay * 0.06) + 's';
+        card.style.animation = 'none';
+        card.offsetHeight;
+        card.style.animation = '';
+        delay++;
+      }
+    });
+    document.getElementById('section-label').textContent = labels[cat] || 'All Attractions';
+  }
+</script>
+</body>
+</html>
